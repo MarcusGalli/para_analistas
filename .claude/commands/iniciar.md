@@ -37,7 +37,8 @@ fichas que vamos preencher sao do projeto dele e nao podem ir para o seed. Entao
 
    (O repositorio novo recebe o historico do seed; assim versoes novas entram com `git fetch seed --tags` e `git merge vX.Y`; ver `docs/RELEASE.md`.)
 5. No topo do `README.md`, troque o aviso "Este repositorio e um seed" por uma frase dizendo que
-   este e o repositorio do projeto `<SIGLA>`, criado a partir do seed. Faca commit e push.
+   este e o repositorio do projeto `<SIGLA>`, criado a partir do seed. Faca commit e push (o OK para
+   criar o repositorio cobre este commit).
 
 ## 1. Ferramentas
 
@@ -50,7 +51,8 @@ se pode instalar ou se o analista prefere fazer.
 
 - `contexto/ANALISTA.md`: para cada campo vazio, pergunte **um por vez**: nome (autoria de documentos),
   e-mail e conta Google de trabalho, empresa. Contrato: sugira o do `PERFIL.md` e peca confirmacao.
-  Preencha (sem senha) e atualize `Atualizado em` com a data de hoje.
+  Preencha (sem senha) e atualize `Atualizado em` com a data de hoje. Enderecos (OSMIO, Redmine): copie
+  do `PERFIL.md` com "(nao conferido)"; a etapa 1b tira a marca.
 - **Perfil do cliente:** liste as pastas de `perfis/` e pergunte qual cliente ele atende (hoje: `sema`).
   Grave `Perfil: <pasta>` no `ANALISTA.md`. Para cada arquivo de `perfis/<perfil>/contexto/`, se a ficha
   de mesmo nome em `contexto/` nao existir, copie a do perfil (se ja existir, nao mexa). As referencias
@@ -115,7 +117,7 @@ se pode instalar ou se o analista prefere fazer.
   **e** em `enabledPlugins` dos `settings.json` (usuario e projeto); a lista sozinha pode nao mostrar
   os habilitados pelo projeto. Na duvida, veja se as skills deles aparecem na sessao.
 - Skills: devem existir `~/.claude/skills/scrapling-official`, `~/.claude/skills/browser-harness`
-  e `~/.claude/skills/notebooklm`.
+  e `~/.claude/skills/notebooklm`. Se nao puder listar essas pastas, veja se as skills aparecem na sessao.
 - Para o que faltar, ofereca instalar seguindo `contexto/SKILLS.md` (explique em uma linha para
   que serve cada uma). Passos que dependem do analista: login do NotebookLM
   (`notebooklm login`) e remote debugging do Chrome para o browser-harness.
