@@ -14,7 +14,7 @@
 | TI do cliente | CTI/SEMA: Redmines operacionais, fiscalizacao, merge na master |
 | Setores | Superintendencias (SUGF, SURH, SUIMIS...) — cadastro em `contexto/SUPERINTENDENCIAS.md` |
 | Remetente do Redmine | `redmine@sema.mt.gov.br` (avisos por e-mail; busca no Gmail) |
-| Documentacao | SVN `http://andira.sema.mt.gov.br/svn/SIGA/` — estrutura em `contexto/SVN.md` (modelo em `contexto/` deste perfil) |
+| Documentacao | SVN `http://andira.sema.mt.gov.br/svn/SIGA/` — estrutura em `contexto/SVN.md` (referencia em `referencia/SVN.md` deste perfil) |
 
 ## Regras do cliente
 

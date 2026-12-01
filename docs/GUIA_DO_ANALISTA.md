@@ -40,7 +40,7 @@ Uma pergunta por vez. Pode rodar de novo quando quiser: ele so completa o que es
 |---|---|
 | 0 | Repositorio do projeto (a partir do seed) |
 | 1 | Ferramentas: git, uv, svn, node, gh |
-| 1a | `contexto/ANALISTA.md` (nome, conta de trabalho) e **perfil do cliente** (`perfis/sema`): copia as fichas-modelo e cria o Registro de OS |
+| 1a | `contexto/ANALISTA.md` (nome, conta de trabalho) e **perfil do cliente** (`perfis/sema`): copia as fichas-modelo, cria o Registro de OS e o `TESTES.md` |
 | 1b | Contas: Gmail da conta de trabalho, OSMIO, Redmine e planilha do setor (o login e seu) |
 | 2 | Projetos em `.projetos/` e as fichas deles |
 | 3 | SVN em `.SVN/` e a estrutura das pastas da OS |

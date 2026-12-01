@@ -11,7 +11,7 @@
 - **Sistema no OSMIO:** SIGA <SIGLA>
 - **Prefixo da solicitacao:** uma ou duas letras por sistema do setor (ex.: `X` — SIGA <SIGLA>)
 - **Modulo SIGA / pasta SVN:** ver SVN.md
-- **OS vinculadas:** ver Registro em `Ordens de Serviço/Ordemdeservico.md`
+- **OS vinculadas:** ver `Ordens de Serviço/REGISTRO.md`
 - **Atualizado em:** AAAA-MM-DD
 
 
