@@ -27,6 +27,22 @@ ou o fluxo que chamou a skill.
 
 Em andamento = existe `saidas/mockups/*/NOTAS.md` recente; na duvida, pergunte qual.
 
+## Prototipo de uma OS (quando o pedido cita uma OS)
+Regras de prototipo no `Ordens de Serviço/Ordemdeservico.md` (situacoes A e B, nome, destino). Aqui:
+- **Entrada:** a ficha `OS.md` (projetos afetados, demandas, coluna HU) e a EF/HU da demanda, se ja
+  existirem. Pergunte so o que faltar. O projeto da tela vem de "Projetos afetados".
+- **Rascunhos** como sempre, em `saidas/mockups/AAAA-MM-DD-os<nnn>-<tema>/`; no `NOTAS.md`, anote a OS e
+  as demandas (`D1`, `D2`...) que a tela atende.
+- **Estados = imagens do prototipo:** cada estado vira uma imagem da HU. Nomeie o estado pela tela ou
+  acao (`cadastrar-solicitacao`) e combine com o analista a **legenda** de cada um
+  (`CADASTRAR SOLICITAÇÃO`), na ordem em que aparecerao na HU.
+- **Finalizar** entrega na pasta da OS (ver passo 3 do modo 5) e depois:
+  1. Move cada `fonte/<tema>/telas/NN-<estado>.png` para `02_Documentacao/prototipos/NN - <LEGENDA>.png`
+     (numeracao continua a das imagens ja existentes na pasta, sem repetir nem sobrescrever).
+  2. Atualiza a ficha: linha em "Documentos" e, na rastreabilidade, as demandas cobertas.
+  3. Avisa onde as imagens entram: secao **Telas** da EF (marcadas `Protótipo`) e secao **Protótipos**
+     da HU (skills `especificacao-funcional` e `hu`), com a mesma legenda. SVN so na entrega.
+
 ## Antes de Nova/Alterar: o levantamento existe e esta em dia?
 1. Sem `contexto/telas/<projeto>/PADROES.md` → explique e sugira o modo Levantar.
 2. Leia `Commit analisado` e `Pastas de tela e estilo` do PADROES.md e rode
@@ -46,7 +62,15 @@ Em andamento = existe `saidas/mockups/*/NOTAS.md` recente; na duvida, pergunte q
    1. **Sistema rodando:** abra a URL no navegador embutido, espere o analista logar, extraia o CSS
       compilado via javascript_tool, com try/catch por folha (folha de outra origem lanca SecurityError):
       `(()=>{const ok=[],ruim=[];for(const s of document.styleSheets){try{ok.push([...s.cssRules].map(r=>r.cssText).join('\n'))}catch(e){ruim.push(s.href)}}return{css:ok.join('\n'),baixar:ruim}})()`
-      e baixe pelo href as folhas de `baixar`. Tire prints de 3-5 telas do catalogo e salve em
+      e baixe pelo href as folhas de `baixar`.
+      Aprendido no primeiro uso: (a) sistema em rede interna que o navegador embutido nao alcanca → use o
+      Chrome do analista (Claude in Chrome); (b) o CSS compilado inteiro passa de 1 MB: guarde so as
+      regras cujo seletor casa com o DOM aberto + overlay, dialogo, botoes, abas e campos; (c) para trazer
+      CSS e HTML renderizado sem download, suba um receptor HTTP local temporario (127.0.0.1) e mande por
+      `fetch(..., {method:'POST', mode:'no-cors'})`; pare-o ao terminar; (d) o HTML renderizado da tela
+      (sem scripts, comentarios e `ng-reflect-*`, **com** `_ngcontent-*`) e a melhor base do layout:
+      troque dados pessoais por ficticios antes de gravar; (e) estilos de componentes que nao estao
+      abertos (ex.: dialogo) nao vem no `document.styleSheets`: pegue-os na CDN (fonte 3). Tire prints de 3-5 telas do catalogo e salve em
       `kit/assets/ref-<tela>.png`. Os prints de referencia vao para o repositorio da equipe: escolha
       telas sem dado pessoal ou mascare.
    2. **Repositorio:** CSS/SCSS global e temas do proprio projeto (SCSS: copie so o que for CSS valido
@@ -105,6 +129,8 @@ e por que, e mostre. Nunca sobrescreva versoes anteriores.
 2. Prepare `vFINAL.html` = versao aprovada com `<body class="mk-sem-marcas">` (ou sem a classe, se pediram
    marcacoes).
 3. Destino: `saidas/mockups/AAAA-MM-DD-<tema>/entrega/` ou a pasta informada por quem chamou a skill.
+   Prototipo de OS: `<pasta da OS>/02_Documentacao/prototipos/fonte/AAAA-MM-DD-<tema>/` (mockup.html e
+   especificacao.md, a fonte editavel), com os PNG em `telas/` ali dentro ate o renomear da secao da OS.
 4. Rode:
    ```bash
    uv run ferramentas/mockup.py empacotar saidas/mockups/AAAA-MM-DD-<tema>/vFINAL.html <destino>/mockup.html

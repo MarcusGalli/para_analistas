@@ -1,0 +1,16 @@
+{
+  "os": {"numero": "<nnn>", "ano": "<aaaa>"},
+  "tema": "<tema curto>",
+  "versao": "<MODULO e nome da versao, ex.: SUGF Sprint2 Manejo Florestal>",
+  "data": "<AAAA-MM-DD>",
+  "banco": "Oracle",
+  "tabelas": [
+    {"schema": "<SCHEMA>", "nome": "<TABELA>",
+     "descricao": "<descricao da tabela, se nao houver COMMENT no banco; coerente com a HU>",
+     "colunas": {"<COLUNA>": {"descricao": "<se nao houver COMMENT no banco; coerente com a HU>"}}}
+  ],
+  "vizinhas": [{"schema": "<SCHEMA>", "nome": "<TABELA>", "descricao": "<se nao houver COMMENT no banco>"}],
+  "referencias_logicas": [{"de": "<SCHEMA.TABELA.COLUNA>", "para": "<SCHEMA.TABELA.COLUNA>"}],
+  "scripts": [{"arquivo": "<NN-VERSAO-x-y-z-OS<nnn>.sql>", "descricao": "Script de versionamento"}],
+  "numero_script_doc": "<NN do script de documentacao>"
+}

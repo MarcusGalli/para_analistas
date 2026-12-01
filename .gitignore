@@ -24,3 +24,7 @@ CLAUDE.local.md
 
 # Rascunhos do superpowers (subagentes)
 .superpowers/
+
+# HTML gerado para envio (imagens embutidas)
+Ordens de Serviço/*/03_Desenvolvimento/*-envio.html
+Ordens de Serviço/*/03_Desenvolvimento/*pacote-desenvolvimento*.html

@@ -45,6 +45,27 @@ Verifique (sem instalar nada ainda): `git --version`, `uv --version`, `svn --ver
 Para o que faltar, mostre o comando de instalacao da tabela de `PRIMEIROS_PASSOS.md` e pergunte
 se pode instalar ou se o analista prefere fazer.
 
+## 1a. Analista e perfil do cliente
+
+- `contexto/ANALISTA.md`: se os campos estiverem vazios, pergunte nome (autoria de documentos), e-mail
+  e conta Google de trabalho, empresa e contrato. Preencha (sem senha).
+- **Perfil do cliente:** liste as pastas de `perfis/` e pergunte qual cliente ele atende (hoje: `sema`).
+  Grave `Perfil: <pasta>` no `ANALISTA.md`. Para cada arquivo de `perfis/<perfil>/contexto/`, se a ficha
+  de mesmo nome em `contexto/` nao existir ou so tiver o modelo, copie o do perfil. Cliente sem perfil:
+  explique que as skills funcionam, mas os modelos de documento e o Redmine precisam de um perfil novo
+  (copiar `perfis/sema/` e trocar o conteudo; ver `docs/RELEASE.md`).
+- **Registro de OS:** se `Ordens de Serviço/REGISTRO.md` nao existir, crie-o a partir de
+  `Ordens de Serviço/REGISTRO.modelo.md`.
+
+## 1b. Contas e conectores (pelo navegador; o login e sempre do analista)
+
+- **Gmail:** o conector Gmail do Claude deve estar ligado na **conta Google de trabalho** (a conta do
+  Claude e a do Claude Desktop; a conta Google e a de trabalho). Teste lendo 1 e-mail recente.
+- **OSMIO** e **Redmine do cliente** (endereco no `PERFIL.md`): abra no navegador embutido; se pedir
+  login, o analista entra. Confirme que a pagina inicial carrega.
+- **Planilha de solicitacoes do setor** (link em `contexto/SUPERINTENDENCIAS.md`): abra e confirme acesso.
+- Registre no `ANALISTA.md` os enderecos conferidos (sem senha).
+
 ## 2. Projetos (`.projetos/`)
 
 - Liste as subpastas de `.projetos/` (ignore `README.md`).
@@ -85,6 +106,10 @@ se pode instalar ou se o analista prefere fazer.
 - Para o que faltar, ofereca instalar seguindo `contexto/SKILLS.md` (explique em uma linha para
   que serve cada uma). Passos que dependem do analista: login do NotebookLM
   (`notebooklm login`) e remote debugging do Chrome para o browser-harness.
+- Painel das OS (plugin `painel-os`, em `plugins/painel-os/`): se `claude plugin list` nao mostrar
+  `painel-os@analistas`, rode na raiz do repositorio `claude plugin marketplace add ./ --scope local`
+  e `claude plugin install painel-os@analistas --scope local` (grava o caminho da pasta so no
+  `settings.local.json` do analista). Abre ao lado do chat em toda sessao; `/painel-os` reabre.
 
 ## 6. Resumo
 
