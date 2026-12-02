@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Especificação das Histórias da Sprint — OS [nnn/aaaa]</title>
+<style>
+:root { --azul:#0b3d6b; --azul2:#2c4a63; --borda:#cfd8e3; --fundo:#f4f7fb; --texto:#1d2733; --sub:#5b6b7c;
+        --ok:#1b7f3b; --alerta:#8a6d00; --risco:#b3261e; }
+* { box-sizing:border-box; }
+body { margin:0; background:#e9eef4; color:var(--texto); font-family:Georgia,'Times New Roman',serif; line-height:1.5; }
+.pagina { max-width:1040px; margin:24px auto; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+.topo { background:linear-gradient(135deg,var(--azul),var(--azul2)); color:#fff; padding:30px 40px; }
+.kicker { font:600 11px/1.2 Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.85; }
+.topo h1 { margin:8px 0 6px; font-size:27px; font-weight:normal; }
+.topo p { margin:0; font-size:14px; opacity:.92; }
+.conteudo { padding:26px 40px 40px; }
+.meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:6px 24px; font-size:14px; margin-bottom:10px; }
+.meta b { color:var(--azul); font-weight:normal; }
+h2 { color:var(--azul); font-weight:normal; font-size:22px; border-bottom:2px solid var(--azul); padding-bottom:6px; margin:44px 0 10px; }
+h2 .num { display:inline-block; min-width:44px; padding:0 8px; height:30px; line-height:30px; text-align:center; background:var(--azul); color:#fff; border-radius:3px; font:700 14px/30px Arial,sans-serif; margin-right:10px; }
+h3 { font:700 12px Arial,sans-serif; text-transform:uppercase; letter-spacing:.09em; color:var(--azul2); margin:22px 0 6px; }
+p, li { font-size:15px; }
+ol, ul { margin:4px 0; padding-left:22px; }
+li { margin:3px 0; }
+.ficha { font:13px Arial,sans-serif; color:var(--sub); margin:-2px 0 12px; }
+.hu { background:var(--fundo); border-left:4px solid var(--azul); padding:12px 18px; font-size:16px; margin:8px 0 6px; }
+.hu b { color:var(--azul); font-weight:normal; font-variant:small-caps; letter-spacing:.04em; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.caixa { border:1px solid var(--borda); padding:10px 16px; }
+.caixa.hoje { border-top:4px solid var(--alerta); }
+.caixa.depois { border-top:4px solid var(--ok); }
+.caixa h3 { margin-top:4px; }
+table { width:100%; border-collapse:collapse; font-size:14px; margin:6px 0; }
+th, td { border:1px solid var(--borda); padding:6px 9px; text-align:left; vertical-align:top; }
+th { background:var(--fundo); color:var(--azul); font-weight:normal; }
+.cen { font:13.5px/1.55 Menlo,Consolas,monospace; background:#fbfcfe; border:1px solid var(--borda); padding:10px 14px; white-space:pre-wrap; margin:6px 0; }
+.cen b { color:var(--azul); }
+.aberto { background:#fff8e1; border:1px solid #f0d58c; padding:10px 16px; margin:10px 0; }
+.aberto h3 { color:var(--alerta); margin-top:2px; }
+.atencao { background:#fdecea; border:1px solid #f1b8b2; padding:10px 16px; margin:10px 0; }
+.atencao h3 { color:var(--risco); margin-top:2px; }
+figure { margin:12px 0; border:1px solid var(--borda); padding:8px; background:#fff; }
+figure img { width:100%; height:auto; display:block; }
+figcaption { font:13px Arial,sans-serif; color:var(--sub); margin-top:6px; }
+.figs { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.tag { display:inline-block; font:600 11px Arial,sans-serif; padding:1px 7px; border-radius:3px; margin-right:6px; vertical-align:middle; }
+.tag.hoje { background:#fff3cd; color:var(--alerta); } .tag.prot { background:#e3f1e7; color:var(--ok); }
+.sumario a { color:var(--azul); text-decoration:none; }
+.sumario td:first-child { white-space:nowrap; }
+footer { margin-top:40px; padding-top:12px; border-top:1px solid var(--borda); font:12px Arial,sans-serif; color:var(--sub); display:flex; justify-content:space-between; }
+@media (max-width:760px){ .cols,.figs{grid-template-columns:1fr;} .conteudo{padding:18px 16px;} .topo{padding:22px 16px;} }
+@media print { body{background:#fff;} .pagina{box-shadow:none;margin:0;max-width:none;} h2{break-before:page;} .caixa,figure,.cen{break-inside:avoid;} }
+.rn p{margin:4px 0} .rn b{font:700 12px Arial,sans-serif;color:var(--azul)}
+</style>
+</head>
+<body>
+<div class="pagina">
+<header class="topo">
+  <div class="kicker">[Sistema] · [Módulo] · [SIGLA do setor] · [Apelido da OS]</div>
+  <h1>Especificação das Histórias da Sprint — OS [nnn/aaaa]</h1>
+  <p>Sprint [n] · como o sistema está hoje, como precisa ficar e como vamos aceitar a entrega</p>
+</header>
+<div class="conteudo">
+
+<div class="meta">
+  <div><b>Cliente:</b> SEMA-MT — [SIGLA]</div>
+  <div><b>Sistema:</b> [sistema e telas envolvidas]</div>
+  <div><b>Referência:</b> Redmine [nnnnn] · OSMIO OS[nnn]/[aaaa]</div>
+  <div><b>Versão:</b> [dd/mm/aaaa] — documento interno da equipe (não vai ao cliente)</div>
+</div>
+
+<h2>Como ler este documento</h2>
+<p>Cada história começa dizendo <b>quem</b> usa a funcionalidade, <b>o que</b> quer fazer e <b>para quê</b>, seguida de um resumo do objetivo. Depois vêm os atores, <b>como o sistema está hoje (AS-IS)</b> e <b>como deve ficar (TO-BE)</b>, as regras de negócio, os critérios de aceitação, os cenários e os dados para teste, que são a referência para dizer se a entrega está pronta. No fim, o que ainda está em aberto e as telas.</p>
+<p>O <b>como</b> implementar fica com o time de desenvolvimento. Quando uma regra ainda depende de decisão do setor, ela aparece no quadro amarelo <b>“Em aberto”</b> com a regra provisória (v1) que deve ser usada até a decisão. Nesses pontos, a regra v1 deve poder ser trocada sem refazer a funcionalidade.</p>
+
+<h3>Atores envolvidos</h3>
+<table>
+<tr><th>Ator</th><th>Quem é</th></tr>
+<tr><td>[Ator]</td><td>[quem é e o que faz nesta OS]</td></tr>
+</table>
+
+<h3>Ordem sugerida</h3>
+<table class="sumario">
+<tr><th>Ordem</th><th>História</th><th>Quem ganha</th><th>Depende de</th><th>Complexidade</th></tr>
+<tr><td>1</td><td><a href="#d1">D1 — [assunto curto]</a></td><td>[ator]</td><td>—</td><td>[Baixa|Média|Alta do OSMIO]</td></tr>
+</table>
+
+<h3>Pronto quando</h3>
+<ul>
+  <li>Os critérios de aceitação e os cenários da história passam no ambiente de desenvolvimento, com os dados de teste indicados.</li>
+  <li>O que já funcionava antes continua funcionando (os cenários de “regressão” de cada história).</li>
+  <li>Tudo o que precisar ser cadastrado ou executado nos ambientes (tabelas, cargas, parâmetros, variáveis) foi informado ao analista para a lista de implantação da OS.</li>
+  <li>Qualquer diferença entre o que está escrito aqui e o que o sistema permite fazer foi trazida para conversa antes de ser contornada.</li>
+</ul>
+
+<!-- ============================ D1 ============================ -->
+<h2 id="d1"><span class="num">D1</span>[Assunto da demanda]</h2>
+<div class="ficha">Solicitação [F00] · Complexidade [baixa|média|alta] · HU [nome da HU] · Depende da [Dn]</div>
+<div class="hu"><b>Como</b> [ator], <b>quero</b> [o que deseja fazer], <b>para</b> [valor esperado].</div>
+
+<h3>Objetivo e resultado esperado</h3>
+<p>[Resumo humano, curto e direto da Descrição do OSMIO: o que existe ao final da entrega.]</p>
+
+<h3>Atores</h3>
+<p>[Ator]; [Ator]</p>
+
+<div class="cols">
+<div class="caixa hoje">
+<h3>Como o sistema está hoje (AS-IS)</h3>
+<ul>
+  <li>[Comportamento atual visto pelo usuário. Sinceridade útil: o que falta ou não está certo.]</li>
+</ul>
+</div>
+<div class="caixa depois">
+<h3>Como deve ficar (TO-BE)</h3>
+<ul>
+  <li>[Comportamento esperado, observável e verificável.]</li>
+</ul>
+</div>
+</div>
+
+<h3>Regras de negócio</h3>
+<div class="rn">
+<p><b>RN01-D1:</b> [regra. Se um caminho for obrigatório: o porquê e o risco de fazer diferente.]</p>
+</div>
+
+<h3>Critérios de aceitação</h3>
+<div class="rn">
+<p><b>CA01-D1:</b> [critério idêntico ao do OSMIO]</p>
+</div>
+
+<h3>Cenários</h3>
+<div class="cen"><b>Cenário:</b> [título]
+  <b>Dado</b> [contexto]
+  <b>Quando</b> [ação]
+  <b>Então</b> [resultado observável]</div>
+
+<h3>Dados para teste</h3>
+<ul><li>[massa de teste concreta]</li></ul>
+
+<div class="atencao"><h3>Atenção</h3>
+<ul><li>[risco que o dev precisa saber antes de começar — remova se não houver]</li></ul></div>
+
+<div class="aberto"><h3>Em aberto</h3>
+<ol>
+  <li><b>[tema]:</b> [pergunta ao setor] <i>v1: [regra fechada a usar até a decisão].</i></li>
+</ol></div>
+
+<h3>Telas</h3>
+<figure><img src="../01_Demandas/anexos-solicitacoes/[arquivo].png" alt="[descrição]"><figcaption><span class="tag hoje">Hoje</span>[legenda]</figcaption></figure>
+<figure><img src="../01_Demandas/anexos-solicitacoes/[arquivo].png" alt="[descrição]"><figcaption><span class="tag prot">Protótipo</span>[legenda]</figcaption></figure>
+
+<footer><span>TecnoMapas · SEMA-MT · OS [nnn/aaaa]</span><span>Versão de [dd/mm/aaaa] · uso interno</span></footer>
+</div>
+</div>
+</body>
+</html>

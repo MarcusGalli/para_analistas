@@ -30,7 +30,15 @@ caso, sugira rodar `/iniciar` antes. O passo a passo para o analista esta em `PR
 @contexto/SVN.md
 @contexto/BANCOS.md
 
-Skills recomendadas e instalacao: `contexto/SKILLS.md`.
+Skills recomendadas e instalacao: `contexto/SKILLS.md`. Dados do analista (nome, e-mail de trabalho,
+perfil do cliente): `contexto/ANALISTA.md`. O que e do cliente (modelos, Redmine, regras) fica em
+`perfis/<perfil>/PERFIL.md`. O que e geral (skills, comandos, regras) vai para o seed: nao grave dado do
+analista, do cliente ou de OS dentro de `.claude/` — veja `contexto/PARA_O_SEED.md` e `docs/RELEASE.md`.
+Teste das demandas: instrucoes do analista em `contexto/TESTES.md` (modelo em
+`.claude/skills/teste-demandas/modelos/TESTES.md`).
+Ordens de Servico: regras e numeracao em `Ordens de Serviço/Ordemdeservico.md`, Registro em
+`Ordens de Serviço/REGISTRO.md` (leia antes de criar ou mexer numa OS); superintendencias em
+`contexto/SUPERINTENDENCIAS.md`. GitLab da empresa: `contexto/GITLAB.md`.
 
 ## Regras
 

@@ -1,0 +1,1 @@
+{ "name": "painel-os", "version": "0.1.0", "description": "Painel das Ordens de Servico: OS em andamento, fase de cada uma e as acoes disponiveis em cada fase", "types": "./types/index.d.ts" }

@@ -3,12 +3,14 @@
 Base para cada analista usar o Claude Code no dia a dia: ler e alterar o codigo-fonte dos
 projetos, consultar os bancos do cliente e gerar documentos que vao para o SVN.
 
-As regras que o Claude segue estao em [`CLAUDE.md`](CLAUDE.md).
+As regras que o Claude segue estao em [`CLAUDE.md`](CLAUDE.md). **Versao 0.1** — o que mudou em
+[`CHANGELOG.md`](CHANGELOG.md); o fluxo de OS e o que o projeto cobre em
+[`docs/GUIA_DO_ANALISTA.md`](docs/GUIA_DO_ANALISTA.md).
 
 > **Este repositorio e um seed (modelo em branco).** Clone-o e rode `/iniciar`: o Claude cria o
 > repositorio do seu projeto (`analistas-<sigla>`) e preenche ali as fichas de `contexto/`.
 > Melhorias gerais (regras, `ferramentas/`, `/iniciar`) sao feitas aqui no seed; no repositorio
-> do projeto, traga-as com `git pull seed main`.
+> do projeto, traga a versao nova com `git fetch seed --tags` e `git merge vX.Y` (ver `docs/RELEASE.md`).
 
 ## Comece por aqui
 

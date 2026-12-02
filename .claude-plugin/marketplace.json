@@ -1,0 +1,11 @@
+{
+  "name": "analistas",
+  "owner": { "name": "Tecnomapas - analistas" },
+  "plugins": [
+    {
+      "name": "painel-os",
+      "source": "./plugins/painel-os",
+      "description": "Painel das Ordens de Servico: OS em andamento, fase de cada uma e as acoes disponiveis em cada fase"
+    }
+  ]
+}
